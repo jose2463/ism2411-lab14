@@ -3,5 +3,5 @@
 ## Jose Fernandez
 
 ```````
-python ism2411/clean.py
+python ism2411-lab14/clean.py
 ```````
