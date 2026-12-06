@@ -79,3 +79,14 @@ print(df.info())
 df = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
 
 print(df.info())
+
+#Assesment question #1 
+#Filling missing values feels the most ambiguous due to the fact
+#that the average might not represent the actual quantity sold.
+#I would want to know why the information was missing before deciding what to replace it with.
+
+#2. I feel like my comments explain my thought process behind each decision.
+#They aren't too complicated and clearly show my reasoning.
+
+#3. After running describe(), I wasnt expecting some of the data to be negative
+# even though it should be expected from customer returns.
