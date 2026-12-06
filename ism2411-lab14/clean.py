@@ -48,3 +48,34 @@ print(df.dtypes)
 
 # Exercise #5 - Check Duplicates
 
+print("Duplicate rows:", df.duplicated().sum())
+
+df = df.drop_duplicates()
+
+print("Shape after removing duplicates:", df.shape)
+
+# Exercise #6 - Describing
+
+print(df.describe())
+# Suspicious statistics:
+# 1. The maximum quantity_sold is 9999, which is most likely a placeholder
+#    instead of a real order quantity.
+# 2. The maximum revenue is 59994, which is unusually high compared
+#    to the median revenue of 145.49.
+
+# This is a placeholder value and does not represent a real order.
+df = df[df["quantity_sold"] != 9999]
+
+# Print the updated shape
+print("Shape after removing placeholder quantities:", df.shape)
+
+#Exercise 7- Save
+
+df.to_csv("data/clean_sales.csv", index=False)
+
+df = pd.read_csv("data/clean_sales.csv")
+print(df.info())
+
+df = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
+
+print(df.info())
